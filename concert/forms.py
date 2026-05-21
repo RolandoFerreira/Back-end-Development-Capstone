@@ -1,9 +1,8 @@
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
 from django import forms
 
 
-class LoginForm(AuthenticationForm):
+class LoginForm(forms.Form):
     username = forms.CharField(
         max_length=100,
         required=True,
@@ -28,12 +27,8 @@ class LoginForm(AuthenticationForm):
         ),
     )
 
-    class Meta:
-        model = User
-        fields = ["username", "password"]
 
-
-class SignUpForm(AuthenticationForm):
+class SignUpForm(forms.Form):
     username = forms.CharField(
         max_length=100,
         required=True,
@@ -58,7 +53,3 @@ class SignUpForm(AuthenticationForm):
             }
         ),
     )
-
-    class Meta:
-        model = User
-        fields = ["username", "password"]
